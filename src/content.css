@@ -1,0 +1,88 @@
+/* The buttons take their look from the site's own classes; this only sizes our icon and styles the toast. */
+[data-chess-analyzer] .chess-analyzer-icon {
+  width: 1.15em;
+  height: 1.15em;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+/* Chess.com icon wrappers size their glyph via the svg itself */
+[data-chess-analyzer] [class*="cc-icon-glyph"] .chess-analyzer-icon {
+  width: 100%;
+  height: 100%;
+}
+
+/* Lichess follow-up rows: icon + text */
+.follow-up [data-chess-analyzer] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+}
+
+[data-chess-analyzer][aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+#chess-analyzer-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 2147483647;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(92vw, 560px);
+  padding: 10px 12px 10px 14px;
+  border-radius: 8px;
+  background: #1c2420;
+  color: #f2f2ee;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  font: 500 14px/1.35 system-ui, "Segoe UI", sans-serif;
+}
+
+#chess-analyzer-toast .chess-analyzer-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #7cc04b;
+}
+
+#chess-analyzer-toast a {
+  color: #9bd46e;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+#chess-analyzer-toast button {
+  margin-left: 4px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Chess.com sidebar: full-size button under "Game Review" */
+.game-review-buttons-component [data-chess-analyzer] {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* Lichess analysis view: full-width button in the left column */
+.chess-analyzer-side {
+  margin: 1em 0;
+  flex: 0 0 auto;
+}
+
+.chess-analyzer-side [data-chess-analyzer] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  width: 100%;
+}
