@@ -16,6 +16,10 @@ for (const browser of ["chrome", "firefox"]) {
   if (browser === "chrome") delete m.browser_specific_settings;
   writeFileSync(`${out}/manifest.json`, `${JSON.stringify(m, null, 2)}\n`);
   // shortcut: relies on bsdtar (built into Windows 10+ and macOS); on Linux use `zip -r` instead.
-  execFileSync("tar", ["-a", "-cf", `../chess-analyzer-${browser}-${m.version}.zip`, ...FILES], { cwd: out });
-  console.log(`dist/chess-analyzer-${browser}-${m.version}.zip`);
+  // On Windows call System32\tar.exe explicitly: Git Bash's GNU tar would silently write a tar, not a zip.
+  const tar = process.platform === "win32" ? `${process.env.SystemRoot}/System32/tar.exe` : "tar";
+  execFileSync(tar, ["-a", "-cf", `../chess-analyzer-${browser}-${m.version}.zip`, ...FILES], { cwd: out });
+  const zip = `dist/chess-analyzer-${browser}-${m.version}.zip`;
+  if (readFileSync(zip).subarray(0, 2).toString() !== "PK") throw new Error(`${zip} is not a zip file`);
+  console.log(zip);
 }
